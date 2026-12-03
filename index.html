@@ -15,8 +15,8 @@ html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .top{max-width:620px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:'DM Serif Display',Georgia,serif;font-size:1.25rem;color:var(--link)}
-.lights{height:26px;background:radial-gradient(circle at 12px 14px,#d8344f 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 36px 17px,#e0ad4b 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 60px 14px,#3f9d78 5px,transparent 6px) 0 0/72px 26px,linear-gradient(#3b6a5b,#3b6a5b) 0 4px/100% 2px no-repeat;animation:glow 3.2s ease-in-out infinite alternate}
-@keyframes glow{from{opacity:1}to{opacity:.6}}
+.lights{height:26px;background:radial-gradient(circle at 12px 14px,#d8344f 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 36px 17px,#e0ad4b 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 60px 14px,#3f9d78 5px,transparent 6px) 0 0/72px 26px,linear-gradient(#3b6a5b,#3b6a5b) 0 4px/100% 2px no-repeat;animation:glow 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 3px rgba(224,173,75,.38))}
+@keyframes glow{from{opacity:.68;filter:brightness(.9) drop-shadow(0 0 1px rgba(224,173,75,.18))}to{opacity:1;filter:brightness(1.22) drop-shadow(0 0 5px rgba(224,173,75,.7))}}
 .cane{height:8px;border-radius:99px;width:calc(100% - 40px);max-width:580px;margin:0 auto 18px;background:repeating-linear-gradient(135deg,var(--cran) 0 10px,#f4f6f2 10px 20px)}
 main{max-width:620px;margin:0 auto;padding:6px 20px 28px}
 h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.2;margin:.3em 0 .4em}
