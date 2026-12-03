@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11251f">
 <title>Malaguitas Invisible</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap">
 <style>
-:root{--bg:#f4f6f2;--card:#fff;--ink:#17231f;--mut:#4d5e57;--pine:#1d4037;--pt:#f4f6f2;--cran:#a3243b;--link:#a3243b;--gold:#e0ad4b;--line:#d3dcd5;--ok:#1d6b45;--err:#b3261e;--wa:#1b744b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101916;--card:#18241f;--ink:#eaf0ec;--mut:#a9b8b1;--cran:#c9344e;--link:#f0a3b0;--line:#2c3c36;--ok:#8ad6ad;--err:#ff9a92;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101916;--card:#18241f;--ink:#eaf0ec;--mut:#a9b8b1;--cran:#c9344e;--link:#f0a3b0;--line:#2c3c36;--ok:#8ad6ad;--err:#ff9a92;color-scheme:dark}
+:root{--bg:#11251f;--card:#19332b;--ink:#eaf0ec;--mut:#a9b8b1;--pine:#235044;--pt:#f4f6f2;--cran:#c9344e;--link:#f0a3b0;--gold:#e0ad4b;--line:#2f4a41;--ok:#8ad6ad;--err:#ff9a92;--wa:#1b744b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .top{max-width:620px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:'DM Serif Display',Georgia,serif;font-size:1.25rem;color:var(--link)}
-.lights{height:26px;background:radial-gradient(circle at 12px 14px,#d8344f 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 36px 17px,#e0ad4b 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 60px 14px,#3f9d78 5px,transparent 6px) 0 0/72px 26px,linear-gradient(var(--pine),var(--pine)) 0 4px/100% 2px no-repeat;animation:glow 3.2s ease-in-out infinite alternate}
+.lights{height:26px;background:radial-gradient(circle at 12px 14px,#d8344f 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 36px 17px,#e0ad4b 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 60px 14px,#3f9d78 5px,transparent 6px) 0 0/72px 26px,linear-gradient(#3b6a5b,#3b6a5b) 0 4px/100% 2px no-repeat;animation:glow 3.2s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:1}to{opacity:.6}}
 .cane{height:8px;border-radius:99px;width:calc(100% - 40px);max-width:580px;margin:0 auto 18px;background:repeating-linear-gradient(135deg,var(--cran) 0 10px,#f4f6f2 10px 20px)}
 main{max-width:620px;margin:0 auto;padding:6px 20px 28px}
