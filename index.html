@@ -109,7 +109,7 @@ if(a==="create"){let ps=$("#ps").value.split(/\n/).map(x=>x.trim()).filter(Boole
 if(a==="admin"){S.page="admin";render();return}
 if(a==="event"){S.page="event";render();return}
 if(a==="people"||a==="rules"||a==="invites"||a==="follow"||a==="assign"){S.page=a;render();return}
-if(a==="keys"||a==="refreshkeys"){let d=await api({action:"adminAccessKeys",adminToken:S.admin,eventId:S.event.id});S.admin=d.adminToken;sessionStorage.setItem("mi_admin",S.admin);S.keys=d;S.page="keys";render();return}
+if(a==="keys"||a==="refreshkeys"){if(a==="keys"&&!S.keys&&!confirm("En sorteos creados antes de esta mejora no podemos recuperar las claves antiguas. Se generarán nuevas claves para esos participantes y sus claves/enlaces anteriores dejarán de funcionar. ¿Continuar?"))return;let d=await api({action:"adminAccessKeys",adminToken:S.admin,eventId:S.event.id});S.admin=d.adminToken;sessionStorage.setItem("mi_admin",S.admin);S.keys=d;S.page="keys";render();return}
 if(a==="saveevent"){let d=await api({action:"adminUpdateEvent",adminToken:S.admin,eventId:S.event.id,event:{name:$("#n").value,event_date:$("#dt").value,place:$("#pl").value,budget:$("#bu").value,deadline:$("#dl").value,rules:$("#ru").value,message:$("#me").value}});S.event=d.event;S.page="admin";render();return}
 if(a==="delperson"){if(!confirm("¿Quitar a este participante?"))return;await api({action:"adminDeleteParticipant",adminToken:S.admin,eventId:S.event.id,personId:t.dataset.id});await loadAdmin();render();return}
 if(a==="addperson"){let d=await api({action:"adminAddParticipant",adminToken:S.admin,eventId:S.event.id,person:{name:$("#pn").value,phone:$("#pt").value}});await loadAdmin();alert("Clave personal (guárdala ahora): "+d.participant.token);render();return}
