@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malaguitas Invisible</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap">
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#17231f;--mut:#4d5e57;--pine:#1d4037;--pt:#f4f6f2;--cran:#a3243b;--link:#a3243b;--gold:#e0ad4b;--line:#d3dcd5;--ok:#1d6b45;--err:#b3261e;--wa:#1b744b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101916;--card:#18241f;--ink:#eaf0ec;--mut:#a9b8b1;--cran:#c9344e;--link:#f0a3b0;--line:#2c3c36;--ok:#8ad6ad;--err:#ff9a92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101916;--card:#18241f;--ink:#eaf0ec;--mut:#a9b8b1;--cran:#c9344e;--link:#f0a3b0;--line:#2c3c36;--ok:#8ad6ad;--err:#ff9a92;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.top{max-width:620px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'DM Serif Display',Georgia,serif;font-size:1.25rem;color:var(--link)}
+.lights{height:26px;background:radial-gradient(circle at 12px 14px,#d8344f 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 36px 17px,#e0ad4b 5px,transparent 6px) 0 0/72px 26px,radial-gradient(circle at 60px 14px,#3f9d78 5px,transparent 6px) 0 0/72px 26px,linear-gradient(var(--pine),var(--pine)) 0 4px/100% 2px no-repeat;animation:glow 3.2s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:1}to{opacity:.6}}
+.cane{height:8px;border-radius:99px;width:calc(100% - 40px);max-width:580px;margin:0 auto 18px;background:repeating-linear-gradient(135deg,var(--cran) 0 10px,#f4f6f2 10px 20px)}
+main{max-width:620px;margin:0 auto;padding:6px 20px 28px}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.2;margin:.3em 0 .4em}
+h1{font-size:2.3rem}h2{font-size:1.55rem}h3{font-size:1.2rem;margin-top:1.2em}
+p{margin:.3em 0 .9em}.mut,small{color:var(--mut)}small{display:block;font-size:.92rem}
+.panel{position:relative;overflow:hidden;background:var(--pine);color:var(--pt);border-radius:26px;padding:26px 22px;margin:0 0 22px}
+.panel>*{position:relative;z-index:1}
+.panel::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.7) 2px,transparent 3px);background-size:90px 110px,57px 73px,133px 149px;background-position:0 0,20px 30px,50px 10px;animation:snow 16s linear infinite}
+@keyframes snow{to{background-position:0 110px,20px 103px,50px 159px}}
+.panel .mut{color:#c5d3cc}.panel label{color:var(--pt)}
+.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px;margin:0 0 18px}
+.note{border-left:6px solid var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:14px 18px;margin:12px 0 0;border-radius:18px;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.98)}
+.gold{background:var(--gold);color:#2a1e08}.pri{background:var(--cran);color:#fff}.wa{background:var(--wa);color:#fff}
+.line{background:transparent;border-color:var(--link);color:var(--link)}.quiet{background:transparent;color:var(--mut);text-decoration:underline}
+.sm{width:auto;min-height:48px;padding:8px 16px;margin:0;font-size:.95rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,textarea,select{width:100%;padding:14px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px}
+input[type=checkbox]{width:26px;height:26px;margin:0 12px 0 0;flex:none}
+.chk{display:flex;align-items:center;font-weight:400;margin:14px 0}
+.err{color:var(--err);font-weight:700;min-height:1.4em;margin:8px 0 0}.panel .err{color:#ffc2bb}
+.back{background:none;border:0;color:var(--link);font:inherit;font-weight:700;padding:10px 0;min-height:48px;cursor:pointer}
+.out{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}
+.list{margin:0 0 22px;border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:18px 2px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.opt::after{content:'›';margin-left:auto;font-size:1.9rem;color:var(--mut)}
+.opt b{font-size:1.1rem}
+.num{width:40px;height:40px;border-radius:50%;background:var(--cran);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.facts{margin:0}.facts div{padding:10px 0;border-bottom:1px solid var(--line)}.facts dt{color:var(--mut);font-size:.92rem}.facts dd{margin:0;font-weight:700}
+.tag{position:relative;background:var(--gold);color:#2a1e08;text-align:center;padding:52px 24px 30px;margin:18px auto 14px;max-width:360px;clip-path:polygon(20% 0,80% 0,100% 12%,100% 100%,0 100%,0 12%);animation:swing .7s ease-out}
+.tag::before{content:'';position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg)}
+.tag small{color:#4a3912;font-size:1rem}.tag strong{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:2.8rem;line-height:1.1}
+@keyframes swing{from{transform:rotate(-7deg) translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.person{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.acts{display:flex;gap:8px}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;border:1px solid var(--line);font-size:.88rem}.ok{color:var(--ok);font-weight:700}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 6px;border-bottom:1px solid var(--line)}
+.msg{background:var(--bg);border:1px dashed var(--mut);border-radius:12px;padding:14px;font-size:.95rem}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:14px;font-weight:700;z-index:9;max-width:90%;text-align:center}
+.foot{max-width:620px;margin:0 auto;padding:0 20px 32px;color:var(--mut);font-size:.88rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ME='María';
+const ev={n:'Malaguitas Invisible Navidad 2026',f:'Sábado 19 de diciembre, 20:30',l:'Casa de la abuela, Málaga',p:'20 €',d:'15 de diciembre',r:'Un solo regalo por persona. Envuélvelo y escribe solo el nombre de quien lo recibe.',m:'¡Que sea una noche preciosa! Lo importante es que estemos todos juntos.'};
+const W={'María':{g:'Me encanta leer novela histórica y salir a caminar.',i:'Un libro, una bufanda, velas aromáticas.',t:'Talla M. Calzo un 38.',n:'Prefiero no recibir perfumes.'},'Antonio':{g:'Ajedrez y café de especialidad.',i:'Un tablero de viaje, café en grano, un termo.',t:'Talla L.',n:'Nada de corbatas, por favor.'},'Pablo':{g:'Bicicleta de montaña y fotografía.',i:'Luces para la bici, un trípode pequeño.',t:'Talla M.',n:'Ya tengo demasiadas tazas.'}};
+const K=['K7M2-QX9P','R4TD-8WLN','H9XC-2FVB','M3QZ-6JYA','P8LK-5NUD','W2GE-7TCS'];
+const S={drawn:true,revP:false,revA:false,bought:false,askD:false,askA:false,cur:null,edit:null,pv:null,at:'',sent:{},
+P:[{n:'María',t:'600 111 222',s:1},{n:'Pablo',t:'600 333 444',s:1},{n:'Lucía',t:'600 555 666',s:1},{n:'Antonio',t:'600 777 888',s:1},{n:'Carmen',t:'600 999 000',s:0},{n:'Javier',t:'611 222 333',s:0}],
+X:[['María','Pablo']],
+map:{'María':'Antonio','Antonio':'Lucía','Lucía':'Javier','Javier':'Carmen','Carmen':'Pablo','Pablo':'María'}};
+const back=(to,t='Volver')=>`<button class="back" data-go="${to}">‹ ${t}</button>`;
+const wish=n=>{const w=W[n]||{};const s=[['Gustos y aficiones','g'],['Ideas de regalo','i'],['Tallas y preferencias','t'],['Mejor que no me regalen','n']].filter(([,k])=>w[k]).map(([a,k])=>`<h3>${a}</h3><p>${esc(w[k])}</p>`).join('');return s||'<p>Todavía no ha escrito su lista.</p>'};
+const key=i=>K[i%K.length],link=i=>'https://tuusuario.github.io/amigo/#/e/'+key(i).replace('-','');
+const msg=(i,rem)=>{const n=S.P[i].n;return rem?`¡Hola, ${n}! Te recuerdo que puedes entrar al ${ev.n} con tu clave ${key(i)} o desde este enlace: ${link(i)}`:`¡Hola, ${n}! Ya está preparado el ${ev.n}. Tu clave personal es ${key(i)}. También puedes acceder directamente desde este enlace: ${link(i)}. ¡Mucha suerte!`};
+const opts=(sel)=>S.P.map(x=>`<option${x.n===sel?' selected':''}>${esc(x.n)}</option>`).join('');
+const dig=t=>t.replace(/\D/g,'');
+
+const V={
+inicio:()=>`<h1>Malaguitas Invisible</h1><p>El sorteo de Navidad de la familia. Sin cuentas ni correos: solo necesitas tu clave.</p>
+<section class="panel"><h2>¿Eres participante de un sorteo?</h2><label for="kp">Escribe tu clave personal</label><input id="kp" autocomplete="off" autocapitalize="characters" placeholder="Por ejemplo: K7M2-QX9P"><div class="err" id="ep"></div><button class="btn gold" data-login="p">Acceder a mi sorteo</button></section>
+<section class="card"><h2>¿Eres el administrador de un sorteo?</h2><label for="ka">Escribe la clave de administrador</label><input id="ka" autocomplete="off" autocapitalize="characters" placeholder="Por ejemplo: ADM-4TQ8-ZK2M"><div class="err" id="ea"></div><button class="btn line" data-login="a">Acceder a administración</button></section>
+<p class="mut">En este prototipo vale cualquier clave de 4 o más letras.</p>`,
+
+p:()=>`<section class="panel"><h1>¡Hola, ${ME}!</h1><p>Ya está todo preparado para ti. ¡Felices fiestas!</p><button class="btn gold" data-go="p-amigo">🎁 Descubrir a quién regalo</button></section>
+<div class="list"><button class="opt" data-go="p-lista"><span><b>Mi lista de deseos</b><small>Cuenta qué te haría ilusión recibir</small></span></button><button class="opt" data-go="p-gente"><span><b>Listas de los demás</b><small>Mira qué le gusta a cada persona</small></span></button><button class="opt" data-go="p-info"><span><b>Información del evento</b><small>Fecha, lugar, presupuesto y normas</small></span></button></div>
+<dl class="facts"><div><dt>Cuándo</dt><dd>${ev.f}</dd></div><div><dt>Dónde</dt><dd>${ev.l}</dd></div><div><dt>Presupuesto máximo</dt><dd>${ev.p}</dd></div></dl>`,
+
+'p-amigo':()=>{const t=S.map[ME];let c;
+if(!S.drawn)c='<div class="card"><h2>Todavía no hay sorteo</h2><p>Cuando el organizador lo haga, podrás descubrir aquí a quién le toca recibir tu regalo.</p></div>';
+else if(!t)c='<div class="card"><h2>No apareces en este sorteo</h2><p>Habla con el organizador.</p></div>';
+else if(!S.revP)c='<div class="card note"><h2>¿Estás a solas?</h2><p>Al pulsar el botón aparecerá un nombre en la pantalla. Asegúrate de que nadie la está mirando.</p><button class="btn gold" data-do="revP">Sí, descubrir ahora</button></div>';
+else c=`<div class="tag"><small>Tú le regalas a</small><strong>${esc(t)}</strong></div><button class="btn line" data-go="p-pers" data-cur="${esc(t)}">Ver su lista de deseos</button><button class="btn line" data-do="bought">${S.bought?'✓ Ya lo he comprado':'Marcar como comprado'}</button><p class="mut" style="text-align:center">Solo tú ves si lo has comprado.</p><button class="btn quiet" data-do="hideP">Ocultar el nombre</button>`;
+return back('p')+'<h1>Mi amigo invisible</h1>'+c},
+
+'p-lista':()=>{const w=W[ME]||{};const f=(id,l,k,ph)=>`<label for="${id}">${l}</label><textarea id="${id}" rows="3" placeholder="${ph}">${esc(w[k]||'')}</textarea>`;
+return back('p')+`<h1>Mi lista de deseos</h1><p>Puedes cambiarla hasta el ${ev.d}.</p>`+f('w1','Mis gustos y aficiones','g','Lo que me gusta hacer…')+f('w2','Ideas de regalo','i','Algo concreto que me haría ilusión…')+f('w3','Mis tallas y preferencias','t','Talla, colores favoritos…')+f('w4','Prefiero no recibir','n','Cosas que no me gustan…')+'<p class="mut">Las fotos se podrán añadir en la versión final.</p><button class="btn gold" data-do="saveW">Guardar mi lista</button>'},
+
+'p-gente':()=>back('p')+'<h1>Listas de los demás</h1><p>Toca un nombre para ver qué le gusta.</p><div class="list">'+S.P.map(x=>`<button class="opt" data-go="p-pers" data-cur="${esc(x.n)}"><span><b>${esc(x.n)}${x.n===ME?' (tú)':''}</b></span></button>`).join('')+'</div>',
+
+'p-pers':()=>back('p-gente')+`<h1>${esc(S.cur||'')}</h1>`+wish(S.cur),
+
+'p-info':()=>back('p')+`<h1>Información del evento</h1><div class="card"><h3 style="margin-top:0">${esc(ev.n)}</h3><p><b>Cuándo:</b> ${esc(ev.f)}<br><b>Dónde:</b> ${esc(ev.l)}<br><b>Presupuesto máximo:</b> ${esc(ev.p)}</p></div><h3>Normas</h3><p>${esc(ev.r)}</p><h3>Mensaje del organizador</h3><p>${esc(ev.m)}</p>`,
+
+a:()=>{const n=S.P.length,sent=Object.keys(S.sent).length,seen=S.P.filter(x=>x.s).length;
+const st=[['a-evento','Datos del evento','Completo'],['a-gente','Participantes',n+' personas'],['a-reglas','Reglas del sorteo',S.X.length+' exclusiones'],['a-sorteo','Realizar el sorteo',S.drawn?'Hecho y bloqueado 🔒':'Pendiente'],['a-invitar','Enviar invitaciones',S.drawn?sent+' de '+n+' enviadas':'Primero haz el sorteo'],['a-seguimiento','Seguimiento',seen+' de '+n+' ya han entrado'],['a-asignaciones','Asignaciones del sorteo','Ocultas']];
+return `<h1>${esc(ev.n)}</h1><p>Sigue los pasos en orden. Tú no verás quién regala a quién.</p><div class="list">`+st.map((s,i)=>`<button class="opt" data-go="${s[0]}"><span class="num">${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('')+'</div>'},
+
+'a-evento':()=>{const f=(id,l,v,t='input')=>`<label for="${id}">${l}</label>`+(t==='input'?`<input id="${id}" value="${esc(v)}">`:`<textarea id="${id}" rows="3">${esc(v)}</textarea>`);
+return back('a')+'<h1>Datos del evento</h1>'+f('e1','Nombre del evento',ev.n)+f('e2','Fecha de celebración',ev.f)+f('e3','Lugar',ev.l)+f('e4','Presupuesto máximo',ev.p)+f('e5','Fecha límite para editar las listas',ev.d)+f('e6','Normas e instrucciones',ev.r,'t')+f('e7','Mensaje para los participantes',ev.m,'t')+'<button class="btn pri" data-do="saveE">Guardar cambios</button>'},
+
+'a-gente':()=>{const L=S.drawn,e=S.edit!==null?S.P[S.edit]:{n:'',t:''};
+return back('a')+'<h1>Participantes</h1>'+(L?'<div class="card note">El sorteo ya está hecho, así que la lista queda bloqueada.</div>':'')+'<div>'+S.P.map((p,i)=>`<div class="person"><div><b>${esc(p.n)}</b><small>${esc(p.t)}</small></div>${L?'':`<div class="acts"><button class="btn line sm" data-do="editP" data-arg="${i}">Editar</button><button class="btn line sm" data-do="delP" data-arg="${i}">Quitar</button></div>`}</div>`).join('')+'</div>'+
+(L?'':`<h2 style="margin-top:1.4em">${S.edit!==null?'Editar participante':'Añadir participante'}</h2><label for="pn">Nombre</label><input id="pn" value="${esc(e.n)}"><label for="pt">Teléfono (con móvil de WhatsApp)</label><input id="pt" inputmode="tel" value="${esc(e.t)}" placeholder="600 123 456"><div class="err" id="pe"></div><button class="btn pri" data-do="saveP">${S.edit!==null?'Guardar cambios':'Añadir participante'}</button>`)},
+
+'a-reglas':()=>{const L=S.drawn;
+return back('a')+'<h1>Reglas del sorteo</h1><p>Nadie se regala a sí mismo. Aquí puedes añadir más reglas.</p><h3>Parejas que no deben tocarse</h3>'+(S.X.map((x,i)=>`<div class="person"><span>${esc(x[0])} y ${esc(x[1])}</span>${L?'':`<button class="btn line sm" data-do="delX" data-arg="${i}">Quitar</button>`}</div>`).join('')||'<p class="mut">Todavía no hay reglas.</p>')+
+(L?'':`<div class="card" style="margin-top:16px"><label for="x1">Primera persona</label><select id="x1">${opts()}</select><label for="x2">Segunda persona</label><select id="x2">${S.P.map((x,i)=>`<option${i===1?' selected':''}>${esc(x.n)}</option>`).join('')}</select><button class="btn pri" data-do="addX">Añadir regla</button></div>`)+
+`<label class="chk"><input type="checkbox" checked${L?' disabled':''}>Evitar que dos personas se regalen entre sí</label><label class="chk"><input type="checkbox" checked${L?' disabled':''}>No repetir asignaciones de años anteriores</label>`},
+
+'a-sorteo':()=>{const n=S.P.length;let c;
+if(S.drawn)c='<div class="card note"><h2>Sorteo realizado 🔒</h2><p>Las asignaciones están guardadas y bloqueadas. Nadie las ve, tampoco tú, salvo que las desveles en el último paso.</p><button class="btn line" data-go="a-invitar">Ir a enviar invitaciones</button></div>';
+else if(n<3)c='<div class="card"><p class="err">Hacen falta al menos 3 participantes. Añade más personas en el paso 2.</p></div>';
+else c=`<div class="card"><p><span class="ok">✓</span> ${n} participantes<br><span class="ok">✓</span> ${S.X.length} reglas de exclusión, compatibles entre sí</p></div>`+(S.askD?'<div class="card note"><h2>¿Hacemos el sorteo?</h2><p>Después no se podrá cambiar ni repetir. El resultado quedará oculto para todos.</p><button class="btn pri" data-do="doDraw">Sí, hacer el sorteo ahora</button><button class="btn quiet" data-do="noD">No, todavía no</button></div>':'<button class="btn gold" data-do="askD">Realizar sorteo</button>');
+return back('a')+'<h1>Realizar el sorteo</h1>'+c},
+
+'a-invitar':()=>{if(!S.drawn)return back('a')+'<h1>Enviar invitaciones</h1><div class="card"><p>Primero tienes que realizar el sorteo.</p></div>';
+const pv=S.pv?`<div class="card note"><h3 style="margin-top:0">Mensaje preparado para ${esc(S.P[S.pv.i].n)}</h3><div class="msg">${esc(msg(S.pv.i,S.pv.rem))}</div><button class="btn wa" data-do="openWA">Abrir WhatsApp</button><p class="mut">Después tendrás que pulsar tú el botón de enviar dentro de WhatsApp.</p></div>`:'';
+return back('a')+'<h1>Enviar invitaciones</h1><p>Cada persona recibe su clave y su enlace personal por WhatsApp.</p>'+pv+S.P.map((p,i)=>`<div class="person"><div><b>${esc(p.n)}</b><small>${esc(p.t)} ${S.sent[i]?'<span class="badge">Enviada</span>':''}</small></div><button class="btn ${S.sent[i]?'line':'wa'} sm" data-do="send" data-arg="${i}">${S.sent[i]?'Enviar recordatorio':'Enviar invitación por WhatsApp'}</button></div>`).join('')},
+
+'a-seguimiento':()=>back('a')+'<h1>Seguimiento</h1><p>Quién ha abierto ya su invitación.</p>'+S.P.map((p,i)=>`<div class="person"><div><b>${esc(p.n)}</b><small>${p.s?'<span class="ok">✓ Ya ha entrado</span>':'Aún no ha entrado'}</small></div>${p.s||!S.drawn?'':`<button class="btn line sm" data-do="send" data-arg="${i}">Enviar recordatorio</button>`}</div>`).join(''),
+
+'a-asignaciones':()=>{let c;
+if(!S.drawn)c='<div class="card"><p>Todavía no hay sorteo.</p></div>';
+else if(S.revA)c='<table><tr><th>Participante</th><th>Regala a</th></tr>'+S.P.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(S.map[p.n]||'')}</td></tr>`).join('')+`</table><p class="mut">Desvelado hoy a las ${S.at}. Queda registrado.</p><button class="btn line" data-do="hideA">Volver a ocultar</button>`;
+else c='<div class="card"><h2>🔒 Asignaciones ocultas</h2><p>Para que la sorpresa se mantenga, tú tampoco sabes quién regala a quién. Desvélalas solo si es imprescindible.</p></div>'+(S.askA?'<div class="card note"><h2>Atención</h2><p>Vas a ver quién regala a quién, incluido tu propio regalo si participas. Esta acción queda registrada con fecha y hora.</p><button class="btn pri" data-do="revA">Sí, desvelar asignaciones</button><button class="btn quiet" data-do="noA">No, volver</button></div>':'<button class="btn line" data-do="askA">Desvelar asignaciones</button>');
+return back('a')+'<h1>Asignaciones del sorteo</h1>'+c}
+};
+
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2800)};
+const go=v=>{if(location.hash==='#'+v)render();else location.hash=v};
+function draw(){const n=S.P.map(p=>p.n);for(let k=0;k<500;k++){const a=[...n].sort(()=>Math.random()-.5),m={};a.forEach((x,i)=>m[x]=a[(i+1)%a.length]);if(!S.X.some(([x,y])=>m[x]===y||m[y]===x))return m}return null}
+
+const A={
+revP(){S.revP=true},hideP(){S.revP=false},bought(){S.bought=!S.bought},
+saveW(){W[ME]={g:$('#w1').value,i:$('#w2').value,t:$('#w3').value,n:$('#w4').value};toast('¡Guardado! Tu lista ya está actualizada.')},
+saveE(){Object.assign(ev,{n:$('#e1').value,f:$('#e2').value,l:$('#e3').value,p:$('#e4').value,d:$('#e5').value,r:$('#e6').value,m:$('#e7').value});toast('Cambios guardados.')},
+editP(i){S.edit=+i},delP(i){S.P.splice(+i,1);S.X=S.X.filter(x=>S.P.some(p=>p.n===x[0])&&S.P.some(p=>p.n===x[1]));S.edit=null;toast('Participante quitado.')},
+saveP(){const n=$('#pn').value.trim(),t=$('#pt').value.trim(),e=m=>{$('#pe').textContent=m;return false};
+if(!n)return e('Escribe el nombre de la persona.');
+if(dig(t).length<9)return e('El teléfono debe tener al menos 9 cifras.');
+const d=S.P.find((p,i)=>i!==S.edit&&dig(p.t)===dig(t));if(d)return e('Ese teléfono ya está en la lista: es el de '+d.n+'.');
+if(S.edit!==null){Object.assign(S.P[S.edit],{n,t});S.edit=null}else S.P.push({n,t,s:0});toast('Guardado.')},
+addX(){const a=$('#x1').value,b=$('#x2').value;if(a===b)return toast('Elige dos personas distintas.'),false;S.X.push([a,b]);toast('Regla añadida.')},
+delX(i){S.X.splice(+i,1)},
+askD(){S.askD=true},noD(){S.askD=false},
+doDraw(){const m=draw();S.askD=false;if(!m)return toast('Con estas reglas no es posible hacer el sorteo. Quita alguna.');S.map=m;S.drawn=true;S.sent={};S.pv=null;toast('Sorteo realizado y bloqueado.')},
+send(i){const was=!!S.sent[+i];S.sent[+i]=1;S.pv={i:+i,rem:was};if(location.hash!=='#a-invitar')location.hash='a-invitar';scrollTo(0,0)},
+openWA(){toast('En la versión real se abre WhatsApp con este mensaje ya escrito.')},
+askA(){S.askA=true},noA(){S.askA=false},revA(){S.askA=false;S.revA=true;S.at=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})},hideA(){S.revA=false},
+reset(){Object.assign(S,{drawn:false,revP:false,revA:false,askD:false,askA:false,bought:false,sent:{},pv:null});toast('Sorteo de ejemplo reiniciado.')}
+};
+
+function render(){const v=(location.hash||'#inicio').slice(1),f=V[v]||V.inicio;
+app.innerHTML=`<div class="lights" aria-hidden="true"></div><div class="top"><span class="brand"><span aria-hidden="true">🎄</span> Malaguitas Invisible</span>${v==='inicio'?'':'<button class="out" data-go="inicio">Salir</button>'}</div><main>${f()}</main><div class="cane" aria-hidden="true"></div><p class="foot">¡Felices fiestas! 🎄<br>Prototipo con datos de ejemplo: nada se guarda de verdad.<br><button class="out" data-do="reset">Reiniciar el sorteo de ejemplo</button></p>`}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v==='inicio'||!v)S.revP=S.revA=false;S.askD=S.askA=false;S.edit=null;render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-do],[data-login]');if(!t)return;
+if(t.dataset.cur)S.cur=t.dataset.cur;
+if(t.dataset.go)return go(t.dataset.go);
+if(t.dataset.login){const r=t.dataset.login,v=$(r==='p'?'#kp':'#ka').value.trim();
+if(v.length<4){$(r==='p'?'#ep':'#ea').textContent='Esa clave no es correcta. Revisa que esté bien escrita, con sus letras y números.';return}
+return go(r)}
+const a=t.dataset.do;if(A[a]&&A[a](t.dataset.arg)!==false)render()});
+render();
+</script>
+</body>
+</html>
