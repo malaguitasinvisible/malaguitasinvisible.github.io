@@ -86,7 +86,7 @@ const V={
 inicio:()=>`<h1>Malaguitas Invisible</h1><p>El sorteo de Navidad de la familia. Sin cuentas ni correos: solo necesitas tu clave.</p>
 <section class="panel"><h2>¿Eres participante de un sorteo?</h2><label for="kp">Escribe tu clave personal</label><input id="kp" autocomplete="off" autocapitalize="characters" placeholder="Por ejemplo: K7M2-QX9P"><div class="err" id="ep"></div><button class="btn gold" data-login="p">Acceder a mi sorteo</button></section>
 <section class="card"><h2>¿Eres el administrador de un sorteo?</h2><label for="ka">Escribe la clave de administrador</label><input id="ka" autocomplete="off" autocapitalize="characters" placeholder="Por ejemplo: ADM-4TQ8-ZK2M"><div class="err" id="ea"></div><button class="btn line" data-login="a">Acceder a administración</button></section>
-<p class="mut">En este prototipo vale cualquier clave de 4 o más letras.</p>`,
+<section class="card"><h2>¿Quieres organizar un sorteo nuevo?</h2><p>Crea el sorteo de este año en un minuto y reparte las claves por WhatsApp.</p><button class="btn pri" data-go="crear">Crear un sorteo nuevo</button></section><p class="mut">En este prototipo vale cualquier clave de 4 o más letras.</p>`,
 
 p:()=>`<section class="panel"><h1>¡Hola, ${ME}!</h1><p>Ya está todo preparado para ti. ¡Felices fiestas!</p><button class="btn gold" data-go="p-amigo">🎁 Descubrir a quién regalo</button></section>
 <div class="list"><button class="opt" data-go="p-lista"><span><b>Mi lista de deseos</b><small>Cuenta qué te haría ilusión recibir</small></span></button><button class="opt" data-go="p-gente"><span><b>Listas de los demás</b><small>Mira qué le gusta a cada persona</small></span></button><button class="opt" data-go="p-info"><span><b>Información del evento</b><small>Fecha, lugar, presupuesto y normas</small></span></button></div>
@@ -100,17 +100,20 @@ else c=`<div class="tag"><small>Tú le regalas a</small><strong>${esc(t)}</stron
 return back('p')+'<h1>Mi amigo invisible</h1>'+c},
 
 'p-lista':()=>{const w=W[ME]||{};const f=(id,l,k,ph)=>`<label for="${id}">${l}</label><textarea id="${id}" rows="3" placeholder="${ph}">${esc(w[k]||'')}</textarea>`;
-return back('p')+`<h1>Mi lista de deseos</h1><p>Puedes cambiarla hasta el ${ev.d}.</p>`+f('w1','Mis gustos y aficiones','g','Lo que me gusta hacer…')+f('w2','Ideas de regalo','i','Algo concreto que me haría ilusión…')+f('w3','Mis tallas y preferencias','t','Talla, colores favoritos…')+f('w4','Prefiero no recibir','n','Cosas que no me gustan…')+'<p class="mut">Las fotos se podrán añadir en la versión final.</p><button class="btn gold" data-do="saveW">Guardar mi lista</button>'},
+return back('p')+`<h1>Mi lista de deseos</h1><p>${ev.d?'Puedes cambiarla hasta el '+esc(ev.d)+'.':'Puedes cambiarla cuando quieras.'}</p>`+f('w1','Mis gustos y aficiones','g','Lo que me gusta hacer…')+f('w2','Ideas de regalo','i','Algo concreto que me haría ilusión…')+f('w3','Mis tallas y preferencias','t','Talla, colores favoritos…')+f('w4','Prefiero no recibir','n','Cosas que no me gustan…')+'<p class="mut">Las fotos se podrán añadir en la versión final.</p><button class="btn gold" data-do="saveW">Guardar mi lista</button>'},
 
 'p-gente':()=>back('p')+'<h1>Listas de los demás</h1><p>Toca un nombre para ver qué le gusta.</p><div class="list">'+S.P.map(x=>`<button class="opt" data-go="p-pers" data-cur="${esc(x.n)}"><span><b>${esc(x.n)}${x.n===ME?' (tú)':''}</b></span></button>`).join('')+'</div>',
 
 'p-pers':()=>back('p-gente')+`<h1>${esc(S.cur||'')}</h1>`+wish(S.cur),
 
-'p-info':()=>back('p')+`<h1>Información del evento</h1><div class="card"><h3 style="margin-top:0">${esc(ev.n)}</h3><p><b>Cuándo:</b> ${esc(ev.f)}<br><b>Dónde:</b> ${esc(ev.l)}<br><b>Presupuesto máximo:</b> ${esc(ev.p)}</p></div><h3>Normas</h3><p>${esc(ev.r)}</p><h3>Mensaje del organizador</h3><p>${esc(ev.m)}</p>`,
+'p-info':()=>back('p')+`<h1>Información del evento</h1><div class="card"><h3 style="margin-top:0">${esc(ev.n)}</h3><p><b>Cuándo:</b> ${esc(ev.f)}<br><b>Dónde:</b> ${esc(ev.l)}<br><b>Presupuesto máximo:</b> ${esc(ev.p)}</p></div><h3>Normas</h3><p>${esc(ev.r||'El organizador todavía no ha añadido normas.')}</p><h3>Mensaje del organizador</h3><p>${esc(ev.m||'Sin mensaje por ahora.')}</p>`,
+
+crear:()=>`${back('inicio')}<h1>Crear un sorteo nuevo</h1><p>Solo te pedimos lo imprescindible. El resto lo podrás completar después.</p><label for="cc">Código del organizador</label><input id="cc" autocomplete="off" placeholder="El que solo conoces tú"><div class="err" id="ec"></div><label for="c1">Nombre del sorteo</label><input id="c1" value="Malaguitas Invisible Navidad ${new Date().getFullYear()}"><label for="c2">Fecha de celebración</label><input id="c2" placeholder="Por ejemplo: sábado 19 de diciembre"><label for="c3">Lugar</label><input id="c3" placeholder="Por ejemplo: Casa de la abuela"><label for="c4">Presupuesto máximo</label><input id="c4" placeholder="Por ejemplo: 20 €"><label class="chk"><input type="checkbox" id="c5" checked>Empezar con los participantes y las reglas del sorteo anterior</label><div class="err" id="ex"></div><button class="btn pri" data-do="create">Crear sorteo</button>`,
+'a-creado':()=>`<h1>¡Sorteo creado!</h1><div class="card note"><p>Esta es tu clave de administrador. Apúntala ahora: no se vuelve a mostrar, aunque podrás generar otra si la pierdes.</p><p style="text-align:center;font-size:1.8rem;font-weight:700;letter-spacing:.05em">ADM-4TQ8-ZK2M</p></div><button class="btn gold" data-go="a">Ir a administración</button>`,
 
 a:()=>{const n=S.P.length,sent=Object.keys(S.sent).length,seen=S.P.filter(x=>x.s).length;
-const st=[['a-evento','Datos del evento','Completo'],['a-gente','Participantes',n+' personas'],['a-reglas','Reglas del sorteo',S.X.length+' exclusiones'],['a-sorteo','Realizar el sorteo',S.drawn?'Hecho y bloqueado 🔒':'Pendiente'],['a-invitar','Enviar invitaciones',S.drawn?sent+' de '+n+' enviadas':'Primero haz el sorteo'],['a-seguimiento','Seguimiento',seen+' de '+n+' ya han entrado'],['a-asignaciones','Asignaciones del sorteo','Ocultas']];
-return `<h1>${esc(ev.n)}</h1><p>Sigue los pasos en orden. Tú no verás quién regala a quién.</p><div class="list">`+st.map((s,i)=>`<button class="opt" data-go="${s[0]}"><span class="num">${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('')+'</div>'},
+const st=[['a-evento','Datos del evento','Completo'],['a-gente','Participantes',n?n+' personas':'Empieza por aquí: añade a los participantes'],['a-reglas','Reglas del sorteo',S.X.length+' exclusiones'],['a-sorteo','Realizar el sorteo',S.drawn?'Hecho y bloqueado 🔒':n<3?'Faltan participantes':'Pendiente'],['a-invitar','Enviar invitaciones',S.drawn?sent+' de '+n+' enviadas':'Primero haz el sorteo'],['a-seguimiento','Seguimiento',seen+' de '+n+' ya han entrado'],['a-asignaciones','Asignaciones del sorteo','Ocultas']];
+return `<h1>${esc(ev.n)}</h1><p>Sigue los pasos en orden. Tú no verás quién regala a quién.</p>${n?'':'<div class="card note"><b>Tu sorteo está creado.</b> El siguiente paso es añadir a los participantes.</div>'}<div class="list">`+st.map((s,i)=>`<button class="opt" data-go="${s[0]}"><span class="num">${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('')+'</div><button class="btn quiet" data-go="crear">Crear un sorteo nuevo</button>'},
 
 'a-evento':()=>{const f=(id,l,v,t='input')=>`<label for="${id}">${l}</label>`+(t==='input'?`<input id="${id}" value="${esc(v)}">`:`<textarea id="${id}" rows="3">${esc(v)}</textarea>`);
 return back('a')+'<h1>Datos del evento</h1>'+f('e1','Nombre del evento',ev.n)+f('e2','Fecha de celebración',ev.f)+f('e3','Lugar',ev.l)+f('e4','Presupuesto máximo',ev.p)+f('e5','Fecha límite para editar las listas',ev.d)+f('e6','Normas e instrucciones',ev.r,'t')+f('e7','Mensaje para los participantes',ev.m,'t')+'<button class="btn pri" data-do="saveE">Guardar cambios</button>'},
@@ -121,7 +124,7 @@ return back('a')+'<h1>Participantes</h1>'+(L?'<div class="card note">El sorteo y
 
 'a-reglas':()=>{const L=S.drawn;
 return back('a')+'<h1>Reglas del sorteo</h1><p>Nadie se regala a sí mismo. Aquí puedes añadir más reglas.</p><h3>Parejas que no deben tocarse</h3>'+(S.X.map((x,i)=>`<div class="person"><span>${esc(x[0])} y ${esc(x[1])}</span>${L?'':`<button class="btn line sm" data-do="delX" data-arg="${i}">Quitar</button>`}</div>`).join('')||'<p class="mut">Todavía no hay reglas.</p>')+
-(L?'':`<div class="card" style="margin-top:16px"><label for="x1">Primera persona</label><select id="x1">${opts()}</select><label for="x2">Segunda persona</label><select id="x2">${S.P.map((x,i)=>`<option${i===1?' selected':''}>${esc(x.n)}</option>`).join('')}</select><button class="btn pri" data-do="addX">Añadir regla</button></div>`)+
+(L?'':S.P.length<2?'<div class="card note">Añade al menos dos participantes para crear reglas.</div>':`<div class="card" style="margin-top:16px"><label for="x1">Primera persona</label><select id="x1">${opts()}</select><label for="x2">Segunda persona</label><select id="x2">${S.P.map((x,i)=>`<option${i===1?' selected':''}>${esc(x.n)}</option>`).join('')}</select><button class="btn pri" data-do="addX">Añadir regla</button></div>`)+
 `<label class="chk"><input type="checkbox" checked${L?' disabled':''}>Evitar que dos personas se regalen entre sí</label><label class="chk"><input type="checkbox" checked${L?' disabled':''}>No repetir asignaciones de años anteriores</label>`},
 
 'a-sorteo':()=>{const n=S.P.length;let c;
@@ -134,7 +137,7 @@ return back('a')+'<h1>Realizar el sorteo</h1>'+c},
 const pv=S.pv?`<div class="card note"><h3 style="margin-top:0">Mensaje preparado para ${esc(S.P[S.pv.i].n)}</h3><div class="msg">${esc(msg(S.pv.i,S.pv.rem))}</div><button class="btn wa" data-do="openWA">Abrir WhatsApp</button><p class="mut">Después tendrás que pulsar tú el botón de enviar dentro de WhatsApp.</p></div>`:'';
 return back('a')+'<h1>Enviar invitaciones</h1><p>Cada persona recibe su clave y su enlace personal por WhatsApp.</p>'+pv+S.P.map((p,i)=>`<div class="person"><div><b>${esc(p.n)}</b><small>${esc(p.t)} ${S.sent[i]?'<span class="badge">Enviada</span>':''}</small></div><button class="btn ${S.sent[i]?'line':'wa'} sm" data-do="send" data-arg="${i}">${S.sent[i]?'Enviar recordatorio':'Enviar invitación por WhatsApp'}</button></div>`).join('')},
 
-'a-seguimiento':()=>back('a')+'<h1>Seguimiento</h1><p>Quién ha abierto ya su invitación.</p>'+S.P.map((p,i)=>`<div class="person"><div><b>${esc(p.n)}</b><small>${p.s?'<span class="ok">✓ Ya ha entrado</span>':'Aún no ha entrado'}</small></div>${p.s||!S.drawn?'':`<button class="btn line sm" data-do="send" data-arg="${i}">Enviar recordatorio</button>`}</div>`).join(''),
+'a-seguimiento':()=>back('a')+'<h1>Seguimiento</h1><p>Quién ha abierto ya su invitación.</p>'+S.P.map((p,i)=>`<div class="person"><div><b>${esc(p.n)}</b><small>${p.s?'<span class="ok">✓ Ya ha entrado</span>':'Aún no ha entrado'}</small></div>${p.s||!S.drawn?'':`<button class="btn line sm" data-do="send" data-arg="${i}">Enviar recordatorio</button>`}</div>`).join('')||'<div class="card">Todavía no hay participantes.</div>',
 
 'a-asignaciones':()=>{let c;
 if(!S.drawn)c='<div class="card"><p>Todavía no hay sorteo.</p></div>';
@@ -162,6 +165,15 @@ delX(i){S.X.splice(+i,1)},
 askD(){S.askD=true},noD(){S.askD=false},
 doDraw(){const m=draw();S.askD=false;if(!m)return toast('Con estas reglas no es posible hacer el sorteo. Quita alguna.');S.map=m;S.drawn=true;S.sent={};S.pv=null;toast('Sorteo realizado y bloqueado.')},
 send(i){const was=!!S.sent[+i];S.sent[+i]=1;S.pv={i:+i,rem:was};if(location.hash!=='#a-invitar')location.hash='a-invitar';scrollTo(0,0)},
+create(){const q=id=>$(id).value.trim(),e=(i,m)=>{$(i).textContent=m;return false};
+if(q('#cc').length<4)return e('#ec','Ese código no es correcto. Es el que solo conoce quien organiza.');
+if(!q('#c1'))return e('#ex','Escribe un nombre para el sorteo.');
+const keep=$('#c5').checked;
+Object.assign(ev,{n:q('#c1'),f:q('#c2')||'Por decidir',l:q('#c3')||'Por decidir',p:q('#c4')||'Sin definir',d:'',r:'',m:''});
+S.P=keep?S.P.map(p=>({n:p.n,t:p.t,s:0})):[];if(!keep)S.X=[];
+Object.keys(W).forEach(k=>delete W[k]);
+Object.assign(S,{drawn:false,map:{},sent:{},pv:null,revP:false,revA:false,askD:false,askA:false,bought:false,edit:null});
+go('a-creado');return false},
 openWA(){toast('En la versión real se abre WhatsApp con este mensaje ya escrito.')},
 askA(){S.askA=true},noA(){S.askA=false},revA(){S.askA=false;S.revA=true;S.at=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})},hideA(){S.revA=false},
 reset(){Object.assign(S,{drawn:false,revP:false,revA:false,askD:false,askA:false,bought:false,sent:{},pv:null});toast('Sorteo de ejemplo reiniciado.')}
