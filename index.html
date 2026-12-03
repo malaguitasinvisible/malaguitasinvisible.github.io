@@ -97,7 +97,7 @@ if(S.page==="others")return frame(back()+'<h1>Listas de los demás</h1>'+S.other
 if(S.page==="info")return frame(back()+'<h1>Información</h1><div class="card"><h3>'+esc(S.event.name)+'</h3><p>'+esc(S.event.event_date)+'<br>'+esc(S.event.place)+'<br>'+esc(S.event.budget)+'</p></div><h3>Normas</h3><p>'+esc(S.event.rules)+'</p><p>'+esc(S.event.message)+'</p>');
 }
 document.addEventListener("click",async ev=>{let t=ev.target.closest("[data-act],[data-phone]");if(!t)return;let a=t.dataset.act;try{
-if(t.dataset.phone!==undefined){let url="https://wa.me/"+String(t.dataset.phone).replace(/\D/g,"")+"?text="+encodeURIComponent("¡Hola, "+t.dataset.name+"! Tu invitación al "+S.event.name+".");window.open(url,"_blank");return}
+if(t.dataset.invite){let p=S.people.find(x=>x.id===t.dataset.invite);let d=await api({action:"adminRotateParticipantKey",adminToken:S.admin,eventId:S.event.id,personId:p.id});let link=location.origin+location.pathname+"#p/"+d.token;let msg="¡Hola, "+p.name+"! Ya está preparado "+S.event.name+". Tu clave personal es "+d.token+". Accede directamente desde "+link+". ¡Mucha suerte!";let phone=String(p.phone||"").replace(/\D/g,"");window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");alert("Se ha generado una nueva clave; la anterior queda revocada.");return}
 if(a==="logout"){sessionStorage.clear();S={page:"home",admin:"",token:""};location.hash="";render();return}
 if(a==="createform"){S.page="createform";render();return}
 if(a==="plogin"){let k=$("#pk").value.trim();let d=await api({action:"participantLogin",token:k});S.token=k;sessionStorage.setItem("mi_token",k);S.event=d.event;S.me=d.participant;S.others=d.people;S.recipient=d.recipient;S.page="participant";render();return}
